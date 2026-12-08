@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RH Clínico Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#243247}
+.layout{display:flex;min-height:100vh}
+aside{width:245px;background:#142b45;color:white;padding:24px 15px}
+.logo{font-size:22px;font-weight:bold;margin:8px 10px 35px}
+.logo span{color:#42c5bd}
+nav button{display:block;width:100%;padding:14px;margin:5px 0;
+border:0;border-radius:8px;background:transparent;color:#dce8f4;
+text-align:left;cursor:pointer;font-size:14px}
+nav button:hover,nav button.active{background:#284b6c;color:white}
+main{flex:1;padding:28px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+h1{font-size:25px;margin:0}
+.muted{color:#75849a;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;padding:22px;border-radius:12px;box-shadow:0 2px 12px #172b4410}
+.number{font-size:29px;font-weight:bold;margin-top:12px;color:#1b6477}
+.panel{background:white;border-radius:12px;padding:22px;margin-top:22px}
+button.primary{background:#167e83;color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer}
+input,select{padding:11px;border:1px solid #d8e0e9;border-radius:7px;width:100%;margin:7px 0 14px}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+td,th{text-align:left;padding:12px;border-bottom:1px solid #e8edf2;font-size:13px}
+th{color:#718096}
+.page{display:none}.page.active{display:block}
+@media(max-width:700px){
+.layout{display:block}aside{width:100%;padding:12px}
+.logo{margin:8px}.cards{grid-template-columns:1fr}
+nav{display:flex;overflow:auto}nav button{min-width:135px}
+main{padding:17px}header{gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<div class="logo">RH Clínico <span>Pro</span></div>
+<nav>
+<button class="active" onclick="showPage('inicio',this)">▦ Início</button>
+<button onclick="showPage('profissionais',this)">♙ Profissionais</button>
+<button onclick="showPage('agendas',this)">▣ Envio de agendas</button>
+<button onclick="showPage('consultas',this)">⌕ Consultar agendas</button>
+<button onclick="showPage('escalas',this)">◷ Escalas</button>
+<button onclick="showPage('relatorios',this)">▤ Relatórios</button>
+<button onclick="showPage('recibos',this)">▧ Recibos</button>
+<button onclick="showPage('config',this)">⚙ Configurações</button>
+</nav>
+</aside>
+
+<main>
+<header>
+<div>
+<h1 id="pageTitle">Painel administrativo</h1>
+<p class="muted">Gestão de Recursos Humanos Clínicos</p>
+</div>
+<div class="muted">RH • Administração</div>
+</header>
+
+<section id="inicio" class="page active">
+<div class="cards">
+<div class="card">Profissionais cadastrados<div class="number" id="total">0</div></div>
+<div class="card">Agendas registradas<div class="number">0</div></div>
+<div class="card">Escalas pendentes<div class="number">0</div></div>
+</div>
+<div class="panel">
+<h3>Bem-vindo ao RH Clínico Pro</h3>
+<p class="muted">Utilize o menu lateral para acessar os módulos do sistema.</p>
+</div>
+</section>
+
+<section id="profissionais" class="page">
+<div class="panel">
+<h3>Cadastro de profissionais</h3>
+<form id="professionalForm">
+<label>Nome completo</label>
+<input id="nome" required placeholder="Nome do profissional">
+<label>Especialidade</label>
+<input id="especialidade" required placeholder="Ex.: Psicologia">
+<label>Unidade</label>
+<input id="unidade" placeholder="Unidade de atendimento">
+<button class="primary">Cadastrar profissional</button>
+</form>
+</div>
+<div class="panel">
+<h3>Profissionais cadastrados</h3>
+<table><thead><tr><th>Nome</th><th>Especialidade</th><th>Unidade</th></tr></thead>
+<tbody id="lista"></tbody></table>
+</div>
+</section>
+
+<section id="agendas" class="page">
+<div class="panel">
+<h3>Envio de agendas</h3>
+<label>Profissional</label><select id="profAgenda"></select>
+<label>Data</label><input type="date" id="dataAgenda">
+<label>Horário</label><input type="time" id="horaAgenda">
+<label>Observações</label><input id="obsAgenda" placeholder="Informações adicionais">
+<button class="primary" onclick="salvarAgenda()">Registrar agenda</button>
+<p id="agendaMsg" class="muted"></p>
+</div>
+</section>
+
+<section id="consultas" class="page">
+<div class="panel">
+<h3>Agendas registradas</h3>
+<table><thead><tr><th>Profissional</th><th>Data</th><th>Horário</th><th>Observações</th></tr></thead>
+<tbody id="agendasLista"></tbody></table>
+</div>
+</section>
+
+<section id="escalas" class="page"><div class="panel"><h3>Gestão de escalas</h3><p class="muted">Módulo preparado para gerenciamento de escalas.</p></div></section>
+<section id="relatorios" class="page"><div class="panel"><h3>Relatórios operacionais</h3><p class="muted">Módulo preparado para relatórios.</p></div></section>
+<section id="recibos" class="page"><div class="panel"><h3>Gerador de recibos</h3><p class="muted">Módulo preparado para emissão de recibos.</p></div></section>
+<section id="config" class="page"><div class="panel"><h3>Configurações</h3><p class="muted">Configurações administrativas do sistema.</p></div></section>
+</main>
+</div>
+
+<script>
+let profissionais=[];
+let agendas=[];
+
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ document.getElementById('pageTitle').textContent=button.textContent.trim();
+}
+
+document.getElementById('professionalForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const p={
+ nome:document.getElementById('nome').value,
+ especialidade:document.getElementById('especialidade').value,
+ unidade:document.getElementById('unidade').value
+ };
+ profissionais.push(p);
+ atualizarProfissionais();
+ e.target.reset();
+});
+
+function atualizarProfissionais(){
+ document.getElementById('total').textContent=profissionais.length;
+ document.getElementById('lista').innerHTML=profissionais.map(p=>
+ `<tr><td>${esc(p.nome)}</td><td>${esc(p.especialidade)}</td><td>${esc(p.unidade)}</td></tr>`
+ ).join('');
+ document.getElementById('profAgenda').innerHTML=profissionais.map((p,i)=>
+ `<option value="${i}">${esc(p.nome)}</option>`).join('');
+}
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function salvarAgenda(){
+ const i=document.getElementById('profAgenda').value;
+ if(!profissionais.length){alert('Cadastre um profissional primeiro.');return;}
+ agendas.push({
+ nome:profissionais[i].nome,
+ data:document.getElementById('dataAgenda').value,
+ hora:document.getElementById('horaAgenda').value,
+ obs:document.getElementById('obsAgenda').value
+ });
+ document.getElementById('agendasLista').innerHTML=agendas.map(a=>
+ `<tr><td>${esc(a.nome)}</td><td>${esc(a.data)}</td><td>${esc(a.hora)}</td><td>${esc(a.obs)}</td></tr>`
+ ).join('');
+ document.getElementById('agendaMsg').textContent='Agenda registrada nesta demonstração.';
+}
+</script>
+</body>
+</html>
