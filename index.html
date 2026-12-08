@@ -174,5 +174,20 @@ function salvarAgenda(){
  document.getElementById('agendaMsg').textContent='Agenda registrada nesta demonstração.';
 }
 </script>
+ 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "COLE_A_URL_DO_SEU_PROJETO";
+const SUPABASE_ANON_KEY = "COLE_SUA_CHAVE_PUBLICA";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+console.log("Conexão com Supabase preparada!");
+</script>
+
 </body>
 </html>
